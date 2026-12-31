@@ -4,22 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Planify | Smart Daily Planner</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- CSS File -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+<!-- WELCOME / LOGIN / REGISTER -->
+<div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+
+        <h1><i class="fa-solid fa-calendar-check"></i> PLANIFY</h1>
+        <p>Plan your day. Achieve your goals.</p>
+
+        <div id="welcomeBox">
+            <h2>Welcome to Planify! 👋</h2>
+            <p>Your personal space to organize your day.</p>
+            <button onclick="showAuth('login')">Login</button>
+            <button onclick="showAuth('register')">Create Account</button>
+        </div>
+
+        <div id="loginBox" class="auth-form" hidden>
+            <h2>Welcome Back!</h2>
+            <input id="loginEmail" type="email" placeholder="Email" required>
+            <input id="loginPassword" type="password" placeholder="Password" required>
+            <button onclick="loginUser()">Login</button>
+            <p onclick="showAuth('register')">New user? Create an account</p>
+            <p onclick="showAuth('welcome')">← Back</p>
+        </div>
+
+        <div id="registerBox" class="auth-form" hidden>
+            <h2>Create Your Account</h2>
+            <input id="registerName" type="text" placeholder="Full Name" required>
+            <input id="registerEmail" type="email" placeholder="Email" required>
+            <input id="registerPassword" type="password" placeholder="Password (6+ characters)" required>
+            <button onclick="registerUser()">Register</button>
+            <p onclick="showAuth('login')">Already registered? Login</p>
+            <p onclick="showAuth('welcome')">← Back</p>
+        </div>
+
+    </div>
+</div>
+
 
 <div class="app-container">
 
@@ -72,13 +104,8 @@
                 <div class="focus-icon">
                     <i class="fa-solid fa-bolt"></i>
                 </div>
-
                 <h3>Stay Focused!</h3>
-
-                <p>
-                    Great things happen when you
-                    focus on your goals.
-                </p>
+                <p>Great things happen when you focus on your goals.</p>
             </div>
 
             <button class="theme-toggle" id="themeToggle">
@@ -104,7 +131,7 @@
                 </button>
 
                 <div>
-                    <p class="welcome-text">Welcome back 👋</p>
+                    <p class="welcome-text" id="userGreeting">Welcome back 👋</p>
                     <h1>My Dashboard</h1>
                     <p class="current-date" id="currentDate"></p>
                 </div>
@@ -116,16 +143,23 @@
                 <div class="live-clock" id="liveClock"></div>
 
                 <div class="user-profile">
-                    <div class="avatar">P</div>
+                    <div class="avatar" id="userAvatar">P</div>
                     <div class="profile-details">
-                        <strong>My Workspace</strong>
-                        <span>Personal Planner</span>
+                        <strong id="profileName">My Workspace</strong>
+                        <span id="profileEmail">Personal Planner</span>
                     </div>
+                    <button class="logout-btn" onclick="logoutUser()" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
                 </div>
 
             </div>
 
         </header>
+
+
+        <!-- REMINDER AREA -->
+        <div id="reminderArea"></div>
 
 
         <!-- DASHBOARD STATISTICS -->
@@ -138,11 +172,9 @@
                     </div>
                     <span class="stat-label">TOTAL</span>
                 </div>
-
                 <h2 id="totalTasks">0</h2>
                 <p>Total Tasks</p>
             </div>
-
 
             <div class="stat-card">
                 <div class="stat-top">
@@ -151,11 +183,9 @@
                     </div>
                     <span class="stat-label">PENDING</span>
                 </div>
-
                 <h2 id="pendingTasks">0</h2>
                 <p>Tasks Remaining</p>
             </div>
-
 
             <div class="stat-card">
                 <div class="stat-top">
@@ -164,11 +194,9 @@
                     </div>
                     <span class="stat-label">DONE</span>
                 </div>
-
                 <h2 id="completedTasks">0</h2>
                 <p>Completed Tasks</p>
             </div>
-
 
             <div class="stat-card">
                 <div class="stat-top">
@@ -177,7 +205,6 @@
                     </div>
                     <span class="stat-label">PROGRESS</span>
                 </div>
-
                 <h2 id="productivity">0%</h2>
                 <p>Productivity Rate</p>
             </div>
@@ -189,7 +216,6 @@
         <section class="task-section">
 
             <div class="section-heading">
-
                 <div>
                     <h2 id="taskHeading">My Tasks</h2>
                     <p>Manage your tasks and make every day productive.</p>
@@ -199,23 +225,14 @@
                     <i class="fa-solid fa-plus"></i>
                     Add New Task
                 </button>
-
             </div>
 
-
-            <!-- SEARCH AND FILTER -->
             <div class="task-toolbar">
 
                 <div class="search-container">
                     <i class="fa-solid fa-magnifying-glass"></i>
-
-                    <input
-                        type="text"
-                        id="searchInput"
-                        placeholder="Search your tasks..."
-                    >
+                    <input type="text" id="searchInput" placeholder="Search your tasks...">
                 </div>
-
 
                 <select id="priorityFilter">
                     <option value="all">All Priorities</option>
@@ -226,22 +243,14 @@
 
             </div>
 
-
-            <!-- TASK LIST -->
             <div class="task-list" id="taskList">
 
                 <div class="empty-state" id="emptyState">
                     <div class="empty-icon">
                         <i class="fa-solid fa-clipboard-list"></i>
                     </div>
-
                     <h3>No tasks yet!</h3>
-
-                    <p>
-                        Start planning your day by
-                        adding your first task.
-                    </p>
-
+                    <p>Start planning your day by adding your first task.</p>
                 </div>
 
             </div>
@@ -253,14 +262,11 @@
         <section class="progress-section">
 
             <div class="progress-header">
-
                 <div>
                     <h2>Daily Progress</h2>
                     <p>Every small step brings you closer to success.</p>
                 </div>
-
                 <span id="progressLabel">0% Completed</span>
-
             </div>
 
             <div class="progress-track">
@@ -270,7 +276,6 @@
         </section>
 
 
-        <!-- FOOTER -->
         <footer class="footer">
             <p>© 2026 Planify. Stay organized. Stay productive. 💙</p>
         </footer>
@@ -286,7 +291,6 @@
     <div class="modal-box">
 
         <div class="modal-header">
-
             <div>
                 <h2 id="modalTitle">Create New Task</h2>
                 <p>Organize your work and achieve your goals.</p>
@@ -295,37 +299,24 @@
             <button class="close-modal" id="closeModal">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-
         </div>
-
 
         <form id="taskForm">
 
             <label for="taskName">Task Name</label>
-
-            <input
-                type="text"
-                id="taskName"
+            <input type="text" id="taskName"
                 placeholder="What do you want to accomplish?"
-                required
-                maxlength="100"
-            >
-
+                required maxlength="100">
 
             <label for="taskDescription">Description</label>
-
-            <textarea
-                id="taskDescription"
+            <textarea id="taskDescription"
                 placeholder="Add some details about your task..."
-                rows="3"
-            ></textarea>
-
+                rows="3"></textarea>
 
             <div class="form-row">
 
                 <div>
                     <label for="taskPriority">Priority</label>
-
                     <select id="taskPriority">
                         <option value="Low">Low</option>
                         <option value="Medium" selected>Medium</option>
@@ -333,15 +324,12 @@
                     </select>
                 </div>
 
-
                 <div>
                     <label for="taskDate">Due Date</label>
-
                     <input type="date" id="taskDate" required>
                 </div>
 
             </div>
-
 
             <button type="submit" class="save-task-btn">
                 <i class="fa-solid fa-floppy-disk"></i>
@@ -355,11 +343,8 @@
 </div>
 
 
-<!-- NOTIFICATION MESSAGE -->
 <div class="toast" id="toast"></div>
 
-
-<!-- JAVASCRIPT FILE -->
 <script src="script.js"></script>
 
 </body>
