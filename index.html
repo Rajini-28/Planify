@@ -1,1 +1,366 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planify | Smart Daily Planner</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <span>Planify</span>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">WORKSPACE</p>
+
+            <a href="#" class="nav-link active" data-filter="all">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link" data-filter="today">
+                <i class="fa-solid fa-calendar-day"></i>
+                <span>My Day</span>
+            </a>
+
+            <a href="#" class="nav-link" data-filter="pending">
+                <i class="fa-solid fa-clock"></i>
+                <span>Pending Tasks</span>
+            </a>
+
+            <a href="#" class="nav-link" data-filter="completed">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Completed</span>
+            </a>
+
+            <p class="menu-heading second-heading">PERSONAL</p>
+
+            <a href="#" class="nav-link" data-filter="favorites">
+                <i class="fa-solid fa-star"></i>
+                <span>Important Tasks</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="focus-card">
+                <div class="focus-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <h3>Stay Focused!</h3>
+
+                <p>
+                    Great things happen when you
+                    focus on your goals.
+                </p>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fa-solid fa-moon"></i>
+                <span>Dark Mode</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP NAVIGATION -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <p class="welcome-text">Welcome back 👋</p>
+                    <h1>My Dashboard</h1>
+                    <p class="current-date" id="currentDate"></p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-clock" id="liveClock"></div>
+
+                <div class="user-profile">
+                    <div class="avatar">P</div>
+                    <div class="profile-details">
+                        <strong>My Workspace</strong>
+                        <span>Personal Planner</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon blue-icon">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <span class="stat-label">TOTAL</span>
+                </div>
+
+                <h2 id="totalTasks">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon orange-icon">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <span class="stat-label">PENDING</span>
+                </div>
+
+                <h2 id="pendingTasks">0</h2>
+                <p>Tasks Remaining</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon green-icon">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <span class="stat-label">DONE</span>
+                </div>
+
+                <h2 id="completedTasks">0</h2>
+                <p>Completed Tasks</p>
+            </div>
+
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon purple-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <span class="stat-label">PROGRESS</span>
+                </div>
+
+                <h2 id="productivity">0%</h2>
+                <p>Productivity Rate</p>
+            </div>
+
+        </section>
+
+
+        <!-- TASK MANAGEMENT -->
+        <section class="task-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2 id="taskHeading">My Tasks</h2>
+                    <p>Manage your tasks and make every day productive.</p>
+                </div>
+
+                <button class="add-task-btn" id="addTaskBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Task
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="task-toolbar">
+
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search your tasks..."
+                    >
+                </div>
+
+
+                <select id="priorityFilter">
+                    <option value="all">All Priorities</option>
+                    <option value="High">High Priority</option>
+                    <option value="Medium">Medium Priority</option>
+                    <option value="Low">Low Priority</option>
+                </select>
+
+            </div>
+
+
+            <!-- TASK LIST -->
+            <div class="task-list" id="taskList">
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+
+                    <h3>No tasks yet!</h3>
+
+                    <p>
+                        Start planning your day by
+                        adding your first task.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS SECTION -->
+        <section class="progress-section">
+
+            <div class="progress-header">
+
+                <div>
+                    <h2>Daily Progress</h2>
+                    <p>Every small step brings you closer to success.</p>
+                </div>
+
+                <span id="progressLabel">0% Completed</span>
+
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 Planify. Stay organized. Stay productive. 💙</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT TASK MODAL -->
+<div class="modal-overlay" id="taskModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Create New Task</h2>
+                <p>Organize your work and achieve your goals.</p>
+            </div>
+
+            <button class="close-modal" id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="taskForm">
+
+            <label for="taskName">Task Name</label>
+
+            <input
+                type="text"
+                id="taskName"
+                placeholder="What do you want to accomplish?"
+                required
+                maxlength="100"
+            >
+
+
+            <label for="taskDescription">Description</label>
+
+            <textarea
+                id="taskDescription"
+                placeholder="Add some details about your task..."
+                rows="3"
+            ></textarea>
+
+
+            <div class="form-row">
+
+                <div>
+                    <label for="taskPriority">Priority</label>
+
+                    <select id="taskPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+
+                <div>
+                    <label for="taskDate">Due Date</label>
+
+                    <input type="date" id="taskDate" required>
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="save-task-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICATION MESSAGE -->
+<div class="toast" id="toast"></div>
+
+
+<!-- JAVASCRIPT FILE -->
+<script src="script.js"></script>
+
+</body>
+</html>
