@@ -1192,3 +1192,92 @@ body.light-theme .close-modal {
         scroll-behavior: auto !important;
     }
 }
+
+/* LOGIN AND REGISTER */
+
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at top right, #1769ff55, transparent 40%),
+              #081426;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  text-align: center;
+  color: white;
+  background: #101d35;
+  border: 1px solid #2878ff66;
+  border-radius: 22px;
+  box-shadow: 0 0 35px #1769ff33;
+}
+
+.auth-card h1 {
+  color: #4c94ff;
+  margin-bottom: 12px;
+}
+
+.auth-card h2 {
+  margin: 25px 0 12px;
+}
+
+.auth-card p {
+  color: #aabbd5;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.auth-card input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #33496c;
+  border-radius: 10px;
+  background: #081426;
+  color: white;
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #1769ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-card button:hover {
+  background: #3984ff;
+  box-shadow: 0 0 15px #1769ff88;
+}
+
+.user-profile {
+  margin-top: 20px;
+  padding: 15px;
+  border-top: 1px solid #33496c;
+}
+
+.user-profile button {
+  margin-top: 10px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #1769ff;
+  color: white;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
