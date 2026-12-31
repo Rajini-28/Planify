@@ -678,3 +678,94 @@ menuToggle.addEventListener("click", () => {
 renderTasks();
 
 console.log("Planify is running successfully! 💙");
+
+// ==================================
+// PLANIFY LOGIN & REGISTER
+// ==================================
+
+function showAuth(page) {
+    document.getElementById("welcomeBox").hidden = page !== "welcome";
+    document.getElementById("loginBox").hidden = page !== "login";
+    document.getElementById("registerBox").hidden = page !== "register";
+}
+
+function registerUser() {
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+    const password = document.getElementById("registerPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password must contain at least 6 characters.");
+        return;
+    }
+
+    const users = JSON.parse(localStorage.getItem("planifyUsers") || "[]");
+
+    if (users.some(user => user.email === email)) {
+        alert("This email is already registered!");
+        return;
+    }
+
+    users.push({ name, email, password });
+
+    localStorage.setItem("planifyUsers", JSON.stringify(users));
+    localStorage.setItem("planifyCurrentUser", email);
+
+    openPlanifyDashboard();
+}
+
+function loginUser() {
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const users = JSON.parse(localStorage.getItem("planifyUsers") || "[]");
+
+    const user = users.find(
+        u => u.email === email && u.password === password
+    );
+
+    if (!user) {
+        alert("Incorrect email or password!");
+        return;
+    }
+
+    localStorage.setItem("planifyCurrentUser", email);
+    openPlanifyDashboard();
+}
+
+function openPlanifyDashboard() {
+    const email = localStorage.getItem("planifyCurrentUser");
+    const users = JSON.parse(localStorage.getItem("planifyUsers") || "[]");
+    const user = users.find(u => u.email === email);
+
+    if (!user) return;
+
+    document.getElementById("authScreen").style.display = "none";
+    document.getElementById("userGreeting").textContent =
+        "Welcome, " + user.name + "!";
+
+    if (typeof renderTasks === "function") {
+        renderTasks();
+    }
+}
+
+function logoutUser() {
+    localStorage.removeItem("planifyCurrentUser");
+    document.getElementById("authScreen").style.display = "flex";
+    showAuth("welcome");
+}
+
+// Check login when website opens
+window.addEventListener("DOMContentLoaded", function () {
+    if (localStorage.getItem("planifyCurrentUser")) {
+        openPlanifyDashboard();
+    } else {
+        showAuth("welcome");
+    }
+});
+
